@@ -3,31 +3,30 @@ pipeline {
 
     stages {
 
-        stage('Check Python') {
+        stage('Clone & Verify') {
             steps {
-                bat 'python --version'
+                bat 'echo Repo cloned successfully'
+                bat 'dir'
             }
         }
 
-        stage('Run Backend Service') {
+        stage('Backend Setup') {
             steps {
-                dir('backend') {
-                    bat 'python app.py --version'
-                }
+                bat '''
+                cd backend
+                python -m venv venv
+                venv\\Scripts\\pip install -r requirements.txt
+                '''
             }
         }
 
-        stage('Run Frontend Service') {
+        stage('Frontend Setup') {
             steps {
-                dir('frontend') {
-                    bat 'python app.py --version'
-                }
-            }
-        }
-
-        stage('Archive Source Code') {
-            steps {
-                archiveArtifacts artifacts: '**/*.py'
+                bat '''
+                cd frontend
+                python -m venv venv
+                venv\\Scripts\\pip install -r requirements.txt
+                '''
             }
         }
     }
